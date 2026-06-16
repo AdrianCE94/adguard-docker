@@ -1,0 +1,14 @@
+# Docker volumes
+adguard_conf/
+adguard_work/
+
+# Archivos de sistema
+.DS_Store
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.iml

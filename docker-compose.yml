@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  adguard:
+    image: adguard/adguardhome:latest
+    container_name: adguard
+    restart: unless-stopped
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "3000:3000/tcp"
+      - "80:80/tcp"
+      - "443:443/tcp"
+    volumes:
+      - adguard_work:/opt/adguardhome/work
+      - adguard_conf:/opt/adguardhome/conf
+    networks:
+      - adguard_net
+    environment:
+      # Opcional: variables de entorno
+      - TZ=Europe/Madrid
+
+volumes:
+  adguard_work:
+    driver: local
+  adguard_conf:
+    driver: local
+
+networks:
+  adguard_net:
+    driver: bridge
